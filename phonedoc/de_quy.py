@@ -7,7 +7,7 @@ def tong_phi(ds_phi):
     # HOAN_THIEN
     if not ds_phi:
         return 0
-    return ds_phi[0] + ds_phi[1:]
+    return ds_phi[0] + tong_phi(ds_phi[1:])
 
 
 def la_doi_xung(ma):

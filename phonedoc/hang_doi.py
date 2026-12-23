@@ -54,18 +54,33 @@ class LinkedQueue:
         if self.tail is None:
             raise ValueError("hàng đợi rỗng")
         removed = self.head.value
+        self.head = self.head.next
         if self.head is None:
-            self.head = self.head.next
-            
+            self.tail = None 
         self._size -= 1
+        return removed
         
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
         # HOAN_THIEN
-        return len(self._size)
+        return self._size
 
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
         # PHA_2
-        pass
+        prev = None
+        curr = self.head
+        while curr is not None:
+            if curr.value == value:
+                if prev is None:
+                    self.head = curr.next
+                else:
+                    prev.next = curr.next
+                if curr is self.tail:
+                    self.tail = prev
+                self._size -= 1
+                return True
+            prev = curr
+            curr = curr.next
+        return False
